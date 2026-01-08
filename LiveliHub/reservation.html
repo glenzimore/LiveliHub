@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>Reservation - Facility Booking System</title>
+  <meta name="description" content="Facility Reservation System">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="assets/img/favicon.png" rel="icon">
+  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="assets/css/main.css" rel="stylesheet">
+
+  <!-- Flatpickr CSS for Date Time Picker -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+
+  <style>
+    /* Page Title Section - Overlapping Layout */
+    #page-title {
+      position: relative;
+      padding: 140px 0 140px 0 !important;
+      background: linear-gradient(135deg, #1a1a1a 0%, #2c2c2c 100%);
+      color: white;
+      overflow: visible;
+      margin-bottom: 0;
+      z-index: 1;
+    }
+
+
+    #reservation.section {
+      background: transparent !important;
+    }
+
+
+    #page-title .heading {
+      padding: 0;
+      border-top: none;
+    }
+
+    #page-title .heading h1 {
+      font-size: 48px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: white;
+    }
+
+    #page-title nav {
+      background-color: transparent;
+      padding: 0;
+    }
+
+    #page-title nav ol {
+      color: #ffffff;
+    }
+
+    #page-title nav ol li+li::before {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    #page-title nav ol a {
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    #page-title nav ol a:hover {
+      color: white;
+    }
+
+    /* Reservation Form - Overlapping Card */
+    #reservation {
+      position: relative;
+      margin-top: -120px;
+      padding-top: 0;
+      padding-bottom: 100px;
+      z-index: 2;
+    }
+
+    .reservation-container {
+      background: white;
+      border-radius: 15px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+      padding: 40px;
+      margin: 0;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      overflow: hidden;
+    }
+
+    /* Add decorative element to reservation card */
+    .reservation-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, #980404, #ff6b6b);
+      border-radius: 15px 15px 0 0;
+    }
+
+    /* Progress Bar Styles */
+    .progress-bar-container {
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    .progress-steps {
+      display: flex;
+      justify-content: space-between;
+      position: relative;
+      margin-bottom: 30px;
+      padding: 0 10px;
+    }
+
+    .progress-steps::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50px;
+      right: 50px;
+      height: 3px;
+      background: #e0e0e0;
+      transform: translateY(-50%);
+      z-index: 1;
+      border-radius: 3px;
+    }
+
+    .progress-line {
+      position: absolute;
+      top: 50%;
+      left: 50px;
+      height: 3px;
+      background: linear-gradient(90deg, #980404, #ff6b6b);
+      transform: translateY(-50%);
+      z-index: 2;
+      transition: width 0.5s ease;
+      border-radius: 3px;
+    }
+
+    .step {
+      position: relative;
+      z-index: 3;
+      background: white;
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 3px solid #e0e0e0;
+      color: #666;
+      font-weight: 700;
+      font-size: 18px;
+      transition: all 0.4s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    .step.active {
+      border-color: #980404;
+      background: #980404;
+      color: white;
+      transform: scale(1.1);
+      box-shadow: 0 6px 15px rgba(152, 4, 4, 0.3);
+    }
+
+    .step.completed {
+      border-color: #980404;
+      background: #980404;
+      color: white;
+    }
+
+    .step-label {
+      position: absolute;
+      top: 55px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: 14px;
+      color: #666;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    .step.active .step-label {
+      color: #980404;
+      font-weight: 600;
+    }
+
+    .form-step {
+      display: none;
+      animation: fadeIn 0.5s ease;
+    }
+
+    .form-step.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-header {
+      margin-bottom: 30px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid #f0f0f0;
+      position: relative;
+    }
+
+    .form-header h3 {
+      color: #333;
+      font-weight: 600;
+      margin-bottom: 10px;
+      font-size: 28px;
+    }
+
+    .form-header p {
+      color: #666;
+      margin-bottom: 0;
+      font-size: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 25px;
+    }
+
+    .form-group label {
+      font-weight: 500;
+      color: #333;
+      margin-bottom: 8px;
+      display: block;
+      font-size: 15px;
+    }
+
+    .form-control, .form-select {
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      padding: 12px 15px;
+      transition: all 0.3s ease;
+      font-size: 15px;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: #980404;
+      box-shadow: 0 0 0 0.2rem rgba(152, 4, 4, 0.1);
+    }
+
+    .form-check-input:checked {
+      background-color: #980404;
+      border-color: #980404;
+    }
+
+    .form-check-input:focus {
+      box-shadow: 0 0 0 0.2rem rgba(152, 4, 4, 0.1);
+    }
+
+    .checkbox-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .checkbox-group, .radio-group {
+      background: #f8f9fa;
+      padding: 25px;
+      border-radius: 10px;
+      border: 1px solid #e9ecef;
+    }
+
+    .floor-section {
+      margin-bottom: 30px;
+      padding: 25px;
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      border-radius: 10px;
+      border-left: 5px solid #980404;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .floor-section h5 {
+      color: #980404;
+      margin-bottom: 15px;
+      font-weight: 600;
+      font-size: 18px;
+    }
+
+    .misc-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 0;
+      border-bottom: 1px solid #eee;
+      transition: all 0.3s ease;
+    }
+
+.misc-item .left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+
+
+
+    .misc-item:hover {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+    }
+
+    .misc-item:last-child {
+      border-bottom: none;
+    }
+
+    .quantity-input {
+      width: 80px;
+      text-align: center;
+      border: 2px solid #ddd;
+      border-radius: 6px;
+      padding: 8px;
+    }
+
+    .error-message {
+      color: #dc3545;
+      font-size: 13px;
+      margin-top: 5px;
+      display: none;
+      font-weight: 500;
+    }
+
+    .error-message.show {
+      display: block;
+    }
+
+    .form-control.error {
+      border-color: #dc3545;
+    }
+
+    .form-buttons {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 40px;
+      padding-top: 20px;
+      border-top: 2px solid #f0f0f0;
+    }
+
+    .btn-next, .btn-prev, .btn-submit {
+      padding: 14px 35px;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+    }
+
+    .btn-next {
+      background: linear-gradient(135deg, #980404, #c0392b);
+      color: white;
+      border: none;
+      min-width: 120px;
+    }
+
+    .btn-next:hover {
+      background: linear-gradient(135deg, #800303, #a93226);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(152, 4, 4, 0.2);
+    }
+
+    .btn-prev {
+      background: #6c757d;
+      color: white;
+      border: none;
+      min-width: 120px;
+    }
+
+    .btn-prev:hover {
+      background: #5a6268;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(108, 117, 125, 0.2);
+    }
+
+    .btn-submit {
+      background: linear-gradient(135deg, #28a745, #20c997);
+      color: white;
+      border: none;
+      min-width: 180px;
+    }
+
+    .btn-submit:hover {
+      background: linear-gradient(135deg, #218838, #1ba87e);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(40, 167, 69, 0.2);
+    }
+
+    .btn-next:disabled, .btn-submit:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none !important;
+      box-shadow: none !important;
+    }
+
+    /* Terms & Conditions */
+    .terms-container {
+      max-height: 300px;
+      overflow-y: auto;
+      padding: 25px;
+      background: #f8f9fa;
+      border-radius: 10px;
+      border: 2px solid #e9ecef;
+      margin-bottom: 20px;
+    }
+
+    .terms-container h5 {
+      color: #333;
+      margin-bottom: 20px;
+      font-weight: 600;
+      font-size: 20px;
+    }
+
+    .terms-container p {
+      color: #666;
+      line-height: 1.8;
+      margin-bottom: 15px;
+      font-size: 15px;
+    }
+
+    .terms-container ul {
+      padding-left: 25px;
+      color: #666;
+    }
+
+    .terms-container li {
+      margin-bottom: 12px;
+      line-height: 1.6;
+    }
+
+    /* Confirmation Step */
+    .confirmation-section {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      padding: 30px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+
+    .confirmation-section h5 {
+      color: #980404;
+      font-weight: 600;
+      margin-bottom: 20px;
+      font-size: 20px;
+    }
+
+    .confirmation-item {
+      display: flex;
+      justify-content: space-between;
+      padding: 15px 0;
+      border-bottom: 1px solid #dee2e6;
+      align-items: flex-start;
+    }
+
+    .confirmation-item:last-child {
+      border-bottom: none;
+    }
+
+    .confirmation-label {
+      font-weight: 600;
+      color: #495057;
+      flex: 1;
+      font-size: 15px;
+    }
+
+    .confirmation-value {
+      color: #212529;
+      text-align: right;
+      flex: 1;
+      font-weight: 500;
+      font-size: 15px;
+    }
+
+    /* Responsive Design */
+    @media (max-width: 992px) {
+      #page-title {
+        padding: 150px 0 120px 0;
+      }
+
+      #reservation {
+        margin-top: -100px;
+        padding-bottom: 80px;
+      }
+
+      .reservation-container {
+        padding: 30px;
+      }
+
+      .step {
+        width: 40px;
+        height: 40px;
+        font-size: 16px;
+      }
+
+      .step-label {
+        font-size: 12px;
+        top: 45px;
+      }
+
+      .form-header h3 {
+        font-size: 24px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      #page-title {
+        padding: 120px 0 100px 0;
+      }
+
+      #reservation {
+        margin-top: -80px;
+        padding-bottom: 60px;
+      }
+
+      .reservation-container {
+        padding: 20px;
+        border-radius: 10px;
+      }
+
+      .progress-steps::before {
+        left: 30px;
+        right: 30px;
+      }
+
+      .progress-line {
+        left: 30px;
+      }
+
+      .step {
+        width: 35px;
+        height: 35px;
+        font-size: 14px;
+      }
+
+      .step-label {
+        font-size: 11px;
+        top: 40px;
+      }
+
+      .checkbox-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .form-buttons {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .btn-next, .btn-prev, .btn-submit {
+        width: 100%;
+        margin-bottom: 0;
+      }
+
+      .confirmation-item {
+        flex-direction: column;
+        gap: 5px;
+      }
+
+      .confirmation-value {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 576px) {
+      #page-title .heading h1 {
+        font-size: 36px;
+      }
+
+      .progress-steps::before {
+        display: none;
+      }
+
+      .progress-line {
+        display: none;
+      }
+
+      .progress-steps {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .step {
+        width: 45px;
+        height: 45px;
+      }
+
+      .step-label {
+        position: static;
+        transform: none;
+        margin-top: 10px;
+        text-align: center;
+      }
+    }
+
+    /* Success Message Animation */
+    .success-message {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+      text-align: center;
+      z-index: 1000;
+      max-width: 500px;
+      width: 90%;
+      animation: slideIn 0.5s ease;
+    }
+
+    .success-message.show {
+      display: block;
+    }
+
+    .success-message i {
+      font-size: 60px;
+      color: #28a745;
+      margin-bottom: 20px;
+    }
+
+    .success-message h3 {
+      color: #333;
+      margin-bottom: 15px;
+    }
+
+    .success-message p {
+      color: #666;
+      margin-bottom: 25px;
+    }
+
+    @keyframes slideIn {
+      from {
+        opacity: 0;
+        transform: translate(-50%, -40%);
+      }
+      to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+      }
+    }
+  </style>
+</head>
+
+<body class="index-page">
+
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center justify-content-between">
+      <a href="index.html" class="logo d-flex align-items-center">
+     <img src="assets/img/LiveliHub - Logo1.png" alt=""> 
+      </a>
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+          <li><a href="reservation.html" class="active">Reservation</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main">
+    <!-- Page Title -->
+    <section id="page-title" class="page-title dark-background">
+      <div class="container">
+        <div class="heading">
+          <h1>Facility Reservation</h1>
+          <p class="text-white-50">Book your preferred facility in just a few steps</p>
+        </div>
+        <nav>
+          <ol>
+            <li><a href="index.html">Home</a></li>
+            <li>Reservation</li>
+          </ol>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Reservation Form -->
+    <section id="reservation" class="section">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-xl-10 col-lg-12">
+            <div class="reservation-container">
+              
+              <!-- Progress Bar -->
+              <div class="progress-bar-container">
+                <div class="progress-steps">
+                  <div class="progress-line" id="progressLine"></div>
+                  <div class="step active" id="step1">
+                    <span>1</span>
+                    <div class="step-label">Reservation Type</div>
+                  </div>
+                  <div class="step" id="step2">
+                    <span>2</span>
+                    <div class="step-label">Facility</div>
+                  </div>
+                  <div class="step" id="step3">
+                    <span>3</span>
+                    <div class="step-label">Details</div>
+                  </div>
+                  <div class="step" id="step4">
+                    <span>4</span>
+                    <div class="step-label">Miscellaneous</div>
+                  </div>
+                  <div class="step" id="step5">
+                    <span>5</span>
+                    <div class="step-label">Terms</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Reservation Form -->
+              <form id="reservationForm">
+                
+                <!-- Step 1: Reservation Type -->
+                <div class="form-step active" id="step1Form">
+                  <div class="form-header">
+                    <h3><i class="bi bi-calendar-check me-2"></i>Select Reservation Type</h3>
+                    <p>Choose the type of reservation you want to make</p>
+                  </div>
+                  
+                  <div class="radio-group">
+                    <div class="form-check mb-4">
+                      <input class="form-check-input" type="radio" name="reservationType" id="pencilBooking" value="pencil" checked>
+                      <label class="form-check-label" for="pencilBooking">
+                        <span class="d-block fs-5"><strong>Pencil Booking</strong></span>
+                        <small class="d-block text-muted mt-1">Tentative booking without miscellaneous items</small>
+                      </label>
+                    </div>
+                    <div class="form-check">
+                      <input class="form-check-input" type="radio" name="reservationType" id="fullReservation" value="full">
+                      <label class="form-check-label" for="fullReservation">
+                        <span class="d-block fs-5"><strong>Full Reservation</strong></span>
+                        <small class="d-block text-muted mt-1">Complete reservation with optional miscellaneous items</small>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="form-buttons">
+                    <div></div>
+                    <button type="button" class="btn btn-next" onclick="nextStep()">Continue <i class="bi bi-arrow-right ms-2"></i></button>
+                  </div>
+                </div>
+
+                <!-- Step 2: Facility Selection -->
+                <div class="form-step" id="step2Form">
+                  <div class="form-header">
+                    <h3><i class="bi bi-building me-2"></i>Select Facility</h3>
+                    <p>Choose the facility you want to reserve</p>
+                  </div>
+
+                  <div class="facility-selection">
+                    <div class="floor-section">
+                      <h5><i class="bi bi-1-circle me-2"></i>1st Floor</h5>
+                      <div class="form-check">
+                        <input class="form-check-input facility-checkbox" type="checkbox" name="facility" value="Food Production" id="foodProduction">
+                        <label class="form-check-label" for="foodProduction">
+                          <strong>Food Production Room</strong>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div class="floor-section">
+                      <h5><i class="bi bi-2-circle me-2"></i>2nd Floor</h5>
+                      <div class="checkbox-grid">
+                        <div class="form-check">
+                          <input class="form-check-input facility-checkbox" type="checkbox" name="facility" value="Esso Dress Making Room" id="dressMaking">
+                          <label class="form-check-label" for="dressMaking">
+                            <strong>Esso Dress Making Room</strong>
+                          </label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input facility-checkbox" type="checkbox" name="facility" value="Skill and Training Development Center" id="trainingCenter">
+                          <label class="form-check-label" for="trainingCenter">
+                            <strong>Skill and Training Development Center</strong>
+                          </label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input facility-checkbox" type="checkbox" name="facility" value="Clinic Demonstration Room" id="clinicDemo">
+                          <label class="form-check-label" for="clinicDemo">
+                            <strong>Clinic Demonstration Room</strong>
+                          </label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input facility-checkbox" type="checkbox" name="facility" value="Clinic Lecture Room" id="clinicLecture">
+                          <label class="form-check-label" for="clinicLecture">
+                            <strong>Clinic Lecture Room</strong>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="floor-section">
+                      <h5><i class="bi bi-3-circle me-2"></i>3rd Floor</h5>
+                      <div class="checkbox-grid">
+                        <div class="form-check">
+                          <input class="form-check-input facility-checkbox" type="checkbox" name="facility" value="Lecture Room 1" id="lr1">
+                          <label class="form-check-label" for="lr1">
+                            <strong>Lecture Room 1</strong>
+                          </label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input facility-checkbox" type="checkbox" name="facility" value="Lecture Room 2" id="lr2">
+                          <label class="form-check-label" for="lr2">
+                            <strong>Lecture Room 2</strong>
+                          </label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input facility-checkbox" type="checkbox" name="facility" value="Lecture Room 3" id="lr3">
+                          <label class="form-check-label" for="lr3">
+                            <strong>Lecture Room 3</strong>
+                          </label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input facility-checkbox" type="checkbox" name="facility" value="Lecture Room 4" id="lr4">
+                          <label class="form-check-label" for="lr4">
+                            <strong>Lecture Room 4</strong>
+                          </label>
+                        </div>
+                        <div class="form-check">
+                          <input class="form-check-input facility-checkbox" type="checkbox" name="facility" value="Lecture Room 5" id="lr5">
+                          <label class="form-check-label" for="lr5">
+                            <strong>Lecture Room 5</strong>
+                          </label>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="floor-section">
+                      <h5><i class="bi bi-4-circle me-2"></i>4th Floor</h5>
+                      <div class="form-check">
+                        <input class="form-check-input facility-checkbox" type="checkbox" name="facility" value="Messhall" id="messhall">
+                        <label class="form-check-label" for="messhall">
+                          <strong>Messhall</strong>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="error-message" id="facilityError">Please select at least one facility</div>
+
+                  <div class="form-buttons">
+                    <button type="button" class="btn btn-prev" onclick="prevStep()"><i class="bi bi-arrow-left me-2"></i>Back</button>
+                    <button type="button" class="btn btn-next" onclick="nextStep()">Continue <i class="bi bi-arrow-right ms-2"></i></button>
+                  </div>
+                </div>
+
+                <!-- Step 3: Personal Details -->
+                <div class="form-step" id="step3Form">
+                  <div class="form-header">
+                    <h3><i class="bi bi-person-circle me-2"></i>Personal & Event Details</h3>
+                    <p>Provide your information and event details</p>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="lastName"><i class="bi bi-person me-1"></i> Last Name *</label>
+                        <input type="text" class="form-control" id="lastName" placeholder="Enter your last name" required>
+                        <div class="error-message" id="lastNameError">Please enter your last name</div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="firstName"><i class="bi bi-person me-1"></i> First Name *</label>
+                        <input type="text" class="form-control" id="firstName" placeholder="Enter your first name" required>
+                        <div class="error-message" id="firstNameError">Please enter your first name</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="middleInitial"><i class="bi bi-person me-1"></i> Middle Initial</label>
+                        <input type="text" class="form-control" id="middleInitial" maxlength="1" placeholder="M">
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="officeCollege"><i class="bi bi-building me-1"></i> Office/College *</label>
+                        <select class="form-select" id="officeCollege" required>
+                          <option value="">Select Office/College</option>
+                          <option value="Office of the Dean">Office of the Dean</option>
+                          <option value="College of Engineering">College of Engineering</option>
+                          <option value="College of Business">College of Business</option>
+                          <option value="College of Arts and Sciences">College of Arts and Sciences</option>
+                          <option value="College of Education">College of Education</option>
+                          <option value="Administration Office">Administration Office</option>
+                          <option value="Student Affairs">Student Affairs</option>
+                          <option value="Other">Other</option>
+                        </select>
+                        <div class="error-message" id="officeError">Please select your office/college</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label for="eventName">
+                      <i class="bi bi-megaphone me-1"></i> Event Name *
+                    </label>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="eventName"
+                      placeholder="Enter event name"
+                      required
+                    >
+                    <div class="error-message" id="eventNameError">
+                      Please enter the event name
+                    </div>
+                  </div>
+
+
+                  <div class="form-group">
+                    <label><i class="bi bi-calendar-event me-1"></i> Activity/Event Type *</label>
+                    <div class="radio-group">
+                      <div class="form-check mb-3">
+                        <input class="form-check-input" type="radio" name="activityType" id="extensionActivity" value="Extension Activity" checked>
+                        <label class="form-check-label" for="extensionActivity">
+                          <strong>Extension Activity</strong>
+                        </label>
+                      </div>
+                      <div class="form-check">
+                        <input class="form-check-input" type="radio" name="activityType" id="nonExtensionActivity" value="Non-extension Activity">
+                        <label class="form-check-label" for="nonExtensionActivity">
+                          <strong>Non-extension Activity</strong>
+                        </label>
+                      </div>
+                    </div>
+                    <div class="mt-3" id="activitySpecification" style="display: none;">
+                      <input type="text" class="form-control" id="activitySpecify" placeholder="Please specify activity type">
+                      <div class="error-message" id="activityError">Please specify the activity type</div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="eventDate"><i class="bi bi-calendar me-1"></i> Date & Time of Event *</label>
+                        <input type="text" class="form-control" id="eventDate" placeholder="Select date and time" required>
+                        <div class="error-message" id="dateError">Please select date and time</div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="guestCount"><i class="bi bi-people me-1"></i> Number of Guests *</label>
+                        <input type="number" class="form-control" id="guestCount" min="1" max="500" placeholder="Enter number of guests" required>
+                        <div class="error-message" id="guestError">Please enter number of guests (1-500)</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="email"><i class="bi bi-envelope me-1"></i> Email *</label>
+                        <input type="email" class="form-control" id="email" placeholder="Enter your email" required>
+                        <div class="error-message" id="emailError">Please enter a valid email</div>
+                      </div>
+                    </div>
+                    <div class="col-md-6">
+                      <div class="form-group">
+                        <label for="contact"><i class="bi bi-telephone me-1"></i> Contact Number *</label>
+                        <input type="tel" class="form-control" id="contact" placeholder="Enter contact number" required>
+                        <div class="error-message" id="contactError">Please enter a valid contact number</div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="form-buttons">
+                    <button type="button" class="btn btn-prev" onclick="prevStep()"><i class="bi bi-arrow-left me-2"></i>Back</button>
+                    <button type="button" class="btn btn-next" onclick="nextStep()">Continue <i class="bi bi-arrow-right ms-2"></i></button>
+                  </div>
+                </div>
+
+                <!-- Step 4: Miscellaneous (only for Full Reservation) -->
+                <div class="form-step" id="step4Form">
+                  <div class="form-header">
+                    <h3><i class="bi bi-box-seam me-2"></i>Additional Items (Optional)</h3>
+                    <p>Select additional items you need for your event</p>
+                  </div>
+
+                  <div class="mt-4">
+                    </q><h5><i class="bi bi-tools me-2"></i>Miscellaneous Request (Optional)</h5>
+
+                    <div class="checkbox-group">
+
+                      <div id="miscellaneousSection">
+                    <div class="misc-item">
+                      <div class="left">
+                        <input type="checkbox" class="form-check-input misc-checkbox" id="studentTables" data-item="Student Tables">
+                        <label for="studentTables"><strong><i class="bi bi-table me-2"></i>Student Tables</strong></label>
+                      </div>
+                      <input type="number" class="form-control quantity-input" id="studentTablesQty" min="1" max="50" style="display:none;">
+                    </div>
+
+                    <div class="misc-item">
+                      <div class="left">
+                        <input type="checkbox" class="form-check-input misc-checkbox" id="waterDispenser" data-item="Water Dispenser">
+                        <label for="waterDispenser"><strong><i class="bi bi-droplet me-2"></i>Water Dispenser</strong></label>
+                      </div>
+                      <input type="number" class="form-control quantity-input" id="waterDispenserQty" min="1" max="10" style="display:none;">
+                    </div>
+
+                    <div class="misc-item">
+                      <div class="left">
+                        <input type="checkbox" class="form-check-input misc-checkbox" id="kitchenUtensils" data-item="Kitchen Utensils">
+                        <label for="kitchenUtensils"><strong><i class="bi bi-utensils me-2"></i>Kitchen Utensils</strong></label>
+                      </div>
+                      <input type="number" class="form-control quantity-input" id="kitchenUtensilsQty" min="1" max="5" style="display:none;">
+                    </div>
+
+                    <div class="misc-item">
+                      <div class="left">
+                        <input type="checkbox" class="form-check-input misc-checkbox" id="productionScreen" data-item="Production Screen">
+                        <label for="productionScreen"><strong><i class="bi bi-display me-2"></i>Production Screen</strong></label>
+                      </div>
+                      <input type="number" class="form-control quantity-input" id="productionScreenQty" min="1" max="5" style="display:none;">
+                    </div>
+
+                    <div class="misc-item">
+                      <div class="left">
+                        <input type="checkbox" class="form-check-input misc-checkbox" id="studentChairs" data-item="Student Chairs">
+                        <label for="studentChairs"><strong><i class="bi bi-chair me-2"></i>Student Chairs</strong></label>
+                      </div>
+                      <input type="number" class="form-control quantity-input" id="studentChairsQty" min="1" max="100" style="display:none;">
+                    </div>
+
+                    <div class="misc-item">
+                      <div class="left">
+                        <input type="checkbox" class="form-check-input misc-checkbox" id="percolator" data-item="Percolator">
+                        <label for="percolator"><strong><i class="bi bi-cup-hot me-2"></i>Percolator</strong></label>
+                      </div>
+                      <input type="number" class="form-control quantity-input" id="percolatorQty" min="1" max="5" style="display:none;">
+                    </div>
+
+                    <div class="misc-item">
+                      <div class="left">
+                        <input type="checkbox" class="form-check-input misc-checkbox" id="projector" data-item="Projector">
+                        <label for="projector"><strong><i class="bi bi-projector me-2"></i>Projector</strong></label>
+                      </div>
+                      <input type="number" class="form-control quantity-input" id="projectorQty" min="1" max="5" style="display:none;">
+                    </div>
+
+                    <div class="misc-item">
+                      <div class="left">
+                        <input type="checkbox" class="form-check-input misc-checkbox" id="others" data-item="Others">
+                        <label for="others"><strong><i class="bi bi-plus-circle me-2"></i>Others</strong></label>
+                      </div>
+                      <input type="text" class="form-control" id="othersSpecify" placeholder="Please specify" style="display:none; width:200px;">
+                    </div>
+                      
+                    </div>
+                  </div>
+
+                  </div>
+
+                  
+
+
+                  <div class="mt-4">
+                    <h5><i class="bi bi-headset me-2"></i>Assistant Request (Optional)</h5>
+
+                    <div class="checkbox-group">
+
+                      <div class="misc-item">
+                        <div class="left">
+                          <input class="form-check-input assist-checkbox" type="checkbox" id="basicSoundSystem">
+                          <label for="basicSoundSystem">
+                            <strong>Basic Sound System</strong>
+                          </label>
+                        </div>
+                        <input type="number" class="form-control quantity-input"
+                              id="basicSoundSystemQty"
+                              min="1"
+                              style="display:none;">
+                      </div>
+
+                      <div class="misc-item">
+                        <div class="left">
+                          <input class="form-check-input assist-checkbox" type="checkbox" id="utilityPersonnel">
+                          <label for="utilityPersonnel">
+                            <strong>Utility/GSO Personnel</strong>
+                          </label>
+                        </div>
+                        <input type="number" class="form-control quantity-input"
+                              id="utilityPersonnelQty"
+                              min="1"
+                              style="display:none;">
+                      </div>
+
+                    </div>
+                  </div>
+
+
+                  <div class="form-buttons">
+                    <button type="button" class="btn btn-prev" onclick="prevStep()"><i class="bi bi-arrow-left me-2"></i>Back</button>
+                    <button type="button" class="btn btn-next" onclick="nextStep()">Continue <i class="bi bi-arrow-right ms-2"></i></button>
+                  </div>
+                </div>
+
+                <!-- Step 5: Terms & Confirmation -->
+                <div class="form-step" id="step5Form">
+                  <div class="form-header">
+                    <h3><i class="bi bi-file-text me-2"></i>Terms & Conditions</h3>
+                    <p>Please review and accept the terms before submitting</p>
+                  </div>
+
+                  <div class="terms-container">
+                    <h5>Facility Reservation Terms and Conditions</h5>
+                    <p>By submitting this reservation form, you agree to the following terms:</p>
+                    <ul>
+                      <li>Reservations must be made at least 3 business days in advance</li>
+                      <li>Cancellations must be made 24 hours before the scheduled event</li>
+                      <li>Facility must be left clean and in good condition after use</li>
+                      <li>Any damage to facility or equipment will be charged to the reserving party</li>
+                      <li>Food and drinks are only allowed in designated areas</li>
+                      <li>The facility reserves the right to cancel reservations due to emergencies</li>
+                      <li>Miscellaneous items are subject to availability</li>
+                      <li>Payment for additional services must be settled before the event</li>
+                    </ul>
+                    <p><strong>Note:</strong> Pencil bookings are tentative and may be overridden by confirmed reservations.</p>
+                  </div>
+
+                  <div class="form-check mb-4">
+                    <input class="form-check-input" type="checkbox" id="termsAgreement" required>
+                    <label class="form-check-label" for="termsAgreement">
+                      <strong>I have read and agree to the Terms and Conditions *</strong>
+                    </label>
+                    <div class="error-message" id="termsError">You must agree to the terms and conditions</div>
+                  </div>
+
+                  <div class="confirmation-section">
+                    <h5><i class="bi bi-check-circle me-2"></i>Reservation Summary</h5>
+                    <div id="confirmationDetails">
+                      <!-- Confirmation details will be inserted here by JavaScript -->
+                    </div>
+                  </div>
+
+                  <div class="form-buttons">
+                    <button type="button" class="btn btn-prev" onclick="prevStep()"><i class="bi bi-arrow-left me-2"></i>Back</button>
+                    <button type="submit" class="btn btn-submit" id="submitBtn"><i class="bi bi-check-lg me-2"></i>Submit Reservation</button>
+                  </div>
+                </div>
+
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Success Message Modal -->
+  <div class="success-message" id="successMessage">
+    <i class="bi bi-check-circle-fill"></i>
+    <h3>Reservation Submitted Successfully!</h3>
+    <p>Thank you for your reservation. We have sent a confirmation email to your provided email address. Our team will contact you shortly.</p>
+    <button class="btn btn-next" onclick="closeSuccessMessage()">Done</button>
+  </div>
+
+  <footer id="footer" class="footer dark-background">
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-4 col-md-6 footer-about">
+          <a href="index.html" class="logo d-flex align-items-center">
+     <img src="assets/img/LiveliHub - Logo1.png" alt=""> 
+          </a>
+          <div class="footer-contact pt-3">
+            <p><strong>Address:</strong><span> Brgy. Bucana, Nasugbu, Batangas</span></p>
+            <p><strong>Phone:</strong> <span>0959494949</span></p>
+            <p><strong>Email:</strong> <span>ltc@gmail.com</span></p>
+          </div>
+          <div class="social-links d-flex mt-4">
+            <a href=""><i class="bi bi-twitter-x"></i></a>
+            <a href=""><i class="bi bi-facebook"></i></a>
+            <a href=""><i class="bi bi-instagram"></i></a>
+            <a href=""><i class="bi bi-linkedin"></i></a>
+          </div>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Useful Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About us</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+            <li><a href="reservation.html">Reservation</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-md-3 footer-links">
+          <h4>Our Services</h4>
+          <ul>
+            <li><a href="#">Facility Rental</a></li>
+            <li><a href="#">Event Management</a></li>
+            <li><a href="#">Equipment Rental</a></li>
+            <li><a href="#">Training Programs</a></li>
+            <li><a href="#">Support Services</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-4 col-md-12 footer-newsletter">
+          <h4>Our Newsletter</h4>
+          <p>Subscribe to our newsletter and receive the latest updates about our facilities and services!</p>
+          <form action="forms/newsletter.php" method="post" class="php-email-form">
+            <div class="newsletter-form"><input type="email" name="email"><input type="submit" value="Subscribe"></div>
+            <div class="loading">Loading</div>
+            <div class="error-message"></div>
+            <div class="sent-message">Your subscription request has been sent. Thank you!</div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Copyright</span> <strong class="px-1 sitename">LTC Facility Management</strong> <span>All Rights Reserved</span></p>
+      <div class="credits">
+        Designed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+  <!-- Preloader -->
+  <div id="preloader"></div>
+
+  <!-- Vendor JS Files -->
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/vendor/php-email-form/validate.js"></script>
+  <script src="assets/vendor/aos/aos.js"></script>
+  <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+  <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+  <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+
+  <!-- Flatpickr JS for Date Time Picker -->
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+  <!-- Main JS File -->
+  <script src="assets/js/main.js"></script>
+
+  <script>
+    let currentStep = 1;
+    const totalSteps = 5;
+    const formData = {
+      reservationType: 'pencil',
+      facilities: [],
+      personalInfo: {},
+      miscellaneous: {},
+      assistantRequests: [],
+      termsAgreed: false
+    };
+
+    // Initialize flatpickr for date time picker
+    flatpickr("#eventDate", {
+      enableTime: true,
+      dateFormat: "Y-m-d H:i",
+      minDate: "today",
+      time_24hr: true,
+      minuteIncrement: 30,
+      theme: "light"
+    });
+
+    // Initialize form
+    document.addEventListener('DOMContentLoaded', function() {
+      updateProgressBar();
+      setupEventListeners();
+    });
+
+    function setupEventListeners() {
+      // Activity type radio buttons
+      document.querySelectorAll('input[name="activityType"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+          const specification = document.getElementById('activitySpecification');
+          specification.style.display = this.value === 'Non-extension Activity' ? 'block' : 'none';
+          if (this.value === 'Extension Activity') {
+            document.getElementById('activitySpecify').value = '';
+          }
+        });
+      });
+
+      
+
+      // Miscellaneous checkbox with quantity toggle
+      document.querySelectorAll('.misc-checkbox, .assist-checkbox').forEach(checkbox => {
+        checkbox.addEventListener('change', function () {
+          const qtyInput = document.getElementById(this.id + 'Qty');
+          const othersInput = document.getElementById('othersSpecify');
+
+          if (this.checked) {
+            if (this.id === 'others') {
+              othersInput.style.display = 'block';
+              othersInput.focus();
+            } else if (qtyInput) {
+              qtyInput.style.display = 'block';
+              qtyInput.value = 1;
+              qtyInput.focus();
+            }
+          } else {
+            if (this.id === 'others') {
+              othersInput.style.display = 'none';
+              othersInput.value = '';
+            } else if (qtyInput) {
+              qtyInput.style.display = 'none';
+              qtyInput.value = '';
+            }
+          }
+        });
+      });
+
+
+      // Form submission
+      document.getElementById('reservationForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        submitForm();
+      });
+
+      // Reservation type change
+      document.querySelectorAll('input[name="reservationType"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+          formData.reservationType = this.value;
+          if (this.value === 'pencil') {
+            // Skip miscellaneous step for pencil booking
+            if (currentStep === 4) {
+              nextStep();
+            }
+          }
+        });
+      });
+
+      // Auto-scroll to form on load for better user experience
+      setTimeout(() => {
+        const formSection = document.getElementById('reservation');
+        if (formSection) {
+          formSection.scrollIntoView({ behavior: 'smooth' });
+        }
+      }, 500);
+    }
+
+    function nextStep() {
+      if (!validateCurrentStep()) return;
+      
+      // Save current step data
+      saveStepData();
+      
+      // Hide current step
+      document.getElementById(`step${currentStep}Form`).classList.remove('active');
+      document.getElementById(`step${currentStep}`).classList.remove('active');
+      
+      currentStep++;
+      
+      // Skip miscellaneous step for pencil booking
+      if (formData.reservationType === 'pencil' && currentStep === 4) {
+        currentStep++;
+      }
+      
+      // Show next step
+      document.getElementById(`step${currentStep}Form`).classList.add('active');
+      document.getElementById(`step${currentStep}`).classList.add('active');
+      
+      // Update progress bar
+      updateProgressBar();
+      
+      // Update confirmation if we're on last step
+      if (currentStep === 5) {
+        updateConfirmation();
+      }
+      
+      // Smooth scroll to top of form container
+      const formContainer = document.querySelector('.reservation-container');
+      formContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function prevStep() {
+      // Hide current step
+      document.getElementById(`step${currentStep}Form`).classList.remove('active');
+      document.getElementById(`step${currentStep}`).classList.remove('active');
+      
+      currentStep--;
+      
+      // Skip miscellaneous step for pencil booking when going back
+      if (formData.reservationType === 'pencil' && currentStep === 4) {
+        currentStep--;
+      }
+      
+      // Show previous step
+      document.getElementById(`step${currentStep}Form`).classList.add('active');
+      document.getElementById(`step${currentStep}`).classList.add('active');
+      
+      // Update progress bar
+      updateProgressBar();
+      
+      // Smooth scroll to top of form container
+      const formContainer = document.querySelector('.reservation-container');
+      formContainer.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function updateProgressBar() {
+      const progress = ((currentStep - 1) / (totalSteps - 1)) * 100;
+      document.getElementById('progressLine').style.width = `${progress}%`;
+      
+      // Update step status
+      for (let i = 1; i <= totalSteps; i++) {
+        const step = document.getElementById(`step${i}`);
+        if (i < currentStep) {
+          step.classList.remove('active');
+          step.classList.add('completed');
+        } else if (i === currentStep) {
+          step.classList.add('active');
+          step.classList.remove('completed');
+        } else {
+          step.classList.remove('active', 'completed');
+        }
+      }
+    }
+
+    function validateCurrentStep() {
+      let isValid = true;
+      
+      // Clear previous errors
+      document.querySelectorAll('.error-message').forEach(el => {
+        el.classList.remove('show');
+      });
+      document.querySelectorAll('.form-control.error, .form-select.error').forEach(el => {
+        el.classList.remove('error');
+      });
+
+      switch(currentStep) {
+        case 1:
+          // No validation needed for step 1
+          break;
+          
+        case 2:
+          const facilityChecked = document.querySelector('.facility-checkbox:checked');
+          if (!facilityChecked) {
+            document.getElementById('facilityError').classList.add('show');
+            isValid = false;
+          }
+          break;
+          
+        case 3:
+          // Last Name
+          if (!document.getElementById('lastName').value.trim()) {
+            document.getElementById('lastNameError').classList.add('show');
+            document.getElementById('lastName').classList.add('error');
+            isValid = false;
+          }
+          
+          // First Name
+          if (!document.getElementById('firstName').value.trim()) {
+            document.getElementById('firstNameError').classList.add('show');
+            document.getElementById('firstName').classList.add('error');
+            isValid = false;
+          }
+          
+          // Office/College
+          if (!document.getElementById('officeCollege').value) {
+            document.getElementById('officeError').classList.add('show');
+            document.getElementById('officeCollege').classList.add('error');
+            isValid = false;
+          }
+          
+          // Activity specification if non-extension
+          if (document.getElementById('nonExtensionActivity').checked && 
+              !document.getElementById('activitySpecify').value.trim()) {
+            document.getElementById('activityError').classList.add('show');
+            document.getElementById('activitySpecify').classList.add('error');
+            isValid = false;
+          }
+          
+          // Date & Time
+          if (!document.getElementById('eventDate').value) {
+            document.getElementById('dateError').classList.add('show');
+            document.getElementById('eventDate').classList.add('error');
+            isValid = false;
+          }
+          
+          // Number of Guests
+          const guestCount = parseInt(document.getElementById('guestCount').value);
+          if (!guestCount || guestCount < 1 || guestCount > 500) {
+            document.getElementById('guestError').classList.add('show');
+            document.getElementById('guestCount').classList.add('error');
+            isValid = false;
+          }
+          
+          // Email
+          const email = document.getElementById('email').value;
+          if (!email || !validateEmail(email)) {
+            document.getElementById('emailError').classList.add('show');
+            document.getElementById('email').classList.add('error');
+            isValid = false;
+          }
+          
+          // Contact
+          const contact = document.getElementById('contact').value;
+          if (!contact || !validatePhone(contact)) {
+            document.getElementById('contactError').classList.add('show');
+            document.getElementById('contact').classList.add('error');
+            isValid = false;
+          }
+          break;
+          
+        case 4:
+          // No validation needed for optional step
+          break;
+          
+        case 5:
+          // Terms agreement
+          if (!document.getElementById('termsAgreement').checked) {
+            document.getElementById('termsError').classList.add('show');
+            isValid = false;
+          }
+          break;
+      }
+      
+      return isValid;
+    }
+
+    function saveStepData() {
+      switch(currentStep) {
+        case 1:
+          formData.reservationType = document.querySelector('input[name="reservationType"]:checked').value;
+          break;
+          
+        case 2:
+          formData.facilities = [];
+          document.querySelectorAll('.facility-checkbox:checked').forEach(checkbox => {
+            formData.facilities.push(checkbox.value);
+          });
+          break;
+          
+        case 3:
+          formData.personalInfo = {
+            lastName: document.getElementById('lastName').value,
+            firstName: document.getElementById('firstName').value,
+            middleInitial: document.getElementById('middleInitial').value,
+            officeCollege: document.getElementById('officeCollege').value,
+
+            eventName: document.getElementById('eventName').value, // ✅ ADD THIS
+
+            activityType: document.querySelector('input[name="activityType"]:checked').value,
+            activitySpecify: document.getElementById('activitySpecify').value,
+            eventDate: document.getElementById('eventDate').value,
+            guestCount: document.getElementById('guestCount').value,
+            email: document.getElementById('email').value,
+            contact: document.getElementById('contact').value
+          };
+          break;
+
+          
+        case 4:
+          formData.miscellaneous = {};
+          formData.assistantRequests = [];
+          
+          // Save miscellaneous items
+          document.querySelectorAll('.misc-checkbox:checked').forEach(checkbox => {
+            const itemId = checkbox.id;
+            const itemName = checkbox.dataset.item;
+            
+            if (itemId === 'others') {
+              const specify = document.getElementById('othersSpecify').value;
+              if (specify.trim()) {
+                formData.miscellaneous[itemName] = specify;
+              }
+            } else {
+              const quantity = document.getElementById(itemId + 'Qty').value;
+              if (quantity) {
+                formData.miscellaneous[itemName] = quantity;
+              }
+            }
+          });
+          
+          // Save assistant requests
+          if (document.getElementById('basicSoundSystem').checked) {
+            formData.assistantRequests.push('Basic Sound System');
+          }
+          if (document.getElementById('utilityPersonnel').checked) {
+            formData.assistantRequests.push('Utility/GSO Personnel');
+          }
+          break;
+          
+        case 5:
+          formData.termsAgreed = document.getElementById('termsAgreement').checked;
+          break;
+      }
+    }
+
+    function updateConfirmation() {
+      const container = document.getElementById('confirmationDetails');
+      let html = '';
+
+      // Reservation Type
+      html += `
+        <div class="confirmation-item">
+          <span class="confirmation-label">Reservation Type:</span>
+          <span class="confirmation-value">
+            ${formData.reservationType === 'pencil'
+              ? '<span class="badge bg-warning">Pencil Booking</span>'
+              : '<span class="badge bg-success">Full Reservation</span>'}
+          </span>
+        </div>
+      `;
+
+      // Facilities
+      html += `
+        <div class="confirmation-item">
+          <span class="confirmation-label">Facility:</span>
+          <span class="confirmation-value">
+            <strong>${formData.facilities.join(', ')}</strong>
+          </span>
+        </div>
+      `;
+
+      // Personal & Event Info
+      const info = formData.personalInfo;
+      html += `
+        <div class="confirmation-item">
+          <span class="confirmation-label">Name:</span>
+          <span class="confirmation-value">
+            ${info.lastName}, ${info.firstName} ${info.middleInitial}
+          </span>
+        </div>
+
+        <div class="confirmation-item">
+          <span class="confirmation-label">Office/College:</span>
+          <span class="confirmation-value">${info.officeCollege}</span>
+        </div>
+
+        <div class="confirmation-item">
+          <span class="confirmation-label">Event Name:</span>
+          <span class="confirmation-value">
+            <strong>${info.eventName}</strong>
+          </span>
+        </div>
+
+        <div class="confirmation-item">
+          <span class="confirmation-label">Activity Type:</span>
+          <span class="confirmation-value">
+            ${info.activityType}${info.activitySpecify ? ' - ' + info.activitySpecify : ''}
+          </span>
+        </div>
+
+        <div class="confirmation-item">
+          <span class="confirmation-label">Event Date & Time:</span>
+          <span class="confirmation-value">${info.eventDate}</span>
+        </div>
+
+        <div class="confirmation-item">
+          <span class="confirmation-label">Number of Guests:</span>
+          <span class="confirmation-value">${info.guestCount}</span>
+        </div>
+
+        <div class="confirmation-item">
+          <span class="confirmation-label">Email:</span>
+          <span class="confirmation-value">${info.email}</span>
+        </div>
+
+        <div class="confirmation-item">
+          <span class="confirmation-label">Contact:</span>
+          <span class="confirmation-value">${info.contact}</span>
+        </div>
+      `;
+
+      // Miscellaneous (only for full reservation)
+      if (
+        formData.reservationType === 'full' &&
+        Object.keys(formData.miscellaneous).length > 0
+      ) {
+        html += `
+          <div class="confirmation-item">
+            <span class="confirmation-label"><strong>Additional Items:</strong></span>
+            <span class="confirmation-value"></span>
+          </div>
+        `;
+
+        for (const [item, quantity] of Object.entries(formData.miscellaneous)) {
+          html += `
+            <div class="confirmation-item" style="padding-left: 20px;">
+              <span class="confirmation-label">${item}:</span>
+              <span class="confirmation-value">${quantity}</span>
+            </div>
+          `;
+        }
+      }
+
+      // Assistant Requests
+      if (formData.assistantRequests.length > 0) {
+        html += `
+          <div class="confirmation-item">
+            <span class="confirmation-label">Assistant Requests:</span>
+            <span class="confirmation-value">
+              ${formData.assistantRequests
+                .map(item => `<span class="badge bg-info me-1">${item}</span>`)
+                .join('')}
+            </span>
+          </div>
+        `;
+      }
+
+      container.innerHTML = html;
+    }
+
+
+    function submitForm() {
+      if (!validateCurrentStep()) return;
+      
+      // Show loading state
+      const submitBtn = document.getElementById('submitBtn');
+      const originalText = submitBtn.innerHTML;
+      submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span> Processing...';
+      submitBtn.disabled = true;
+      
+      // Simulate API call
+      setTimeout(() => {
+        // Reset button
+        submitBtn.innerHTML = originalText;
+        submitBtn.disabled = false;
+        
+        // Show success message
+        showSuccessMessage();
+        
+        // In a real application, you would send the formData to your server here
+        console.log('Form submitted:', formData);
+        
+        // Reset form after delay
+        setTimeout(() => {
+          resetForm();
+        }, 5000);
+      }, 2000);
+    }
+
+    function showSuccessMessage() {
+      document.getElementById('successMessage').classList.add('show');
+    }
+
+    function closeSuccessMessage() {
+      document.getElementById('successMessage').classList.remove('show');
+      resetForm();
+    }
+
+    function resetForm() {
+      // Reset form
+      document.getElementById('reservationForm').reset();
+      
+      // Reset all UI elements
+      document.querySelectorAll('.quantity-input, #othersSpecify').forEach(input => {
+        input.style.display = 'none';
+        input.value = '';
+      });
+      
+      // Hide activity specification
+      document.getElementById('activitySpecification').style.display = 'none';
+      
+      // Reset steps
+      currentStep = 1;
+      updateProgressBar();
+      
+      // Reset form steps visibility
+      document.querySelectorAll('.form-step').forEach((step, index) => {
+        step.classList.toggle('active', index === 0);
+      });
+      
+      // Reset step indicators
+      document.querySelectorAll('.step').forEach((step, index) => {
+        step.classList.toggle('active', index === 0);
+        step.classList.remove('completed');
+      });
+      
+      // Reset progress line
+      document.getElementById('progressLine').style.width = '0%';
+      
+      // Reset form data
+      Object.keys(formData).forEach(key => {
+        if (Array.isArray(formData[key])) {
+          formData[key] = [];
+        } else if (typeof formData[key] === 'object') {
+          formData[key] = {};
+        } else {
+          formData[key] = null;
+        }
+      });
+      
+      // Scroll to top
+      document.getElementById('page-title').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function validateEmail(email) {
+      const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      return re.test(email);
+    }
+
+    function validatePhone(phone) {
+      const re = /^[0-9\-\+]{9,15}$/;
+      return re.test(phone.replace(/\s/g, ''));
+    }
+  </script>
+
+</body>
+
+</html>
